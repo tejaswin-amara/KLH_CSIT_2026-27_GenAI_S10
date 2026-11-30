@@ -1,0 +1,77 @@
+Prompt: What is Artificial Intelligence? Explain in simple words.
+
+[Round 1 | gemini-3.6-flash]
+**Artificial Intelligence (AI)** is technology that allows computers and machines to simulate human intelligence. 
+
+In simple terms, it means creating computer systems that can:
+* **Learn** from information and past experience.
+* **Solve problems** and make decisions.
+* **Understand human language** and recognize images or voices.
+
+Unlike regular software, which can only follow strict, step-by-step instructions, AI can adapt, spot patterns, and improve over time—much like a human mind does.
+
+**Everyday examples of AI include:**
+* **Voice assistants** like Siri or Alexa.
+* **Recommendation systems** on Netflix, YouTube, or Spotify.
+* **Navigation apps** like Google Maps that predict traffic.
+* **Chatbots** (like ChatGPT) that can answer questions and write text.
+
+[Model: gemini-3.6-flash | Tokens -> input: 20, output: 168]
+------------------------------------------------------------
+Prompt: Explain Generative AI with two real-world examples.
+
+[Round 1 | gemini-3.6-flash]
+
+ -> Temporary error (ReadTimeout), trying next model...
+[Round 1 | gemini-3.8-flash]
+
+ -> Temporary error (ServerError), trying next model...
+[Round 1 | gemini-3.5-flash-lite]
+**Generative AI** is a type of artificial intelligence that can create brand-new content—like text, images, music, and code—based on the patterns it has learned from vast amounts of existing data. Instead of just analyzing information, it actually makes things.
+
+Here are two real-world examples:
+
+1. **ChatGPT (Text Generation):** You type a prompt, such as, "Write a professional email asking for a deadline extension," and the AI instantly generates a complete, human-sounding response by predicting the most likely words to follow one another based on its training.
+2. **Midjourney (Image Generation):** You type a description, like, "An astronaut riding a horse on Mars in a watercolor style," and the AI creates a totally unique, high-quality image from scratch that matches your request.
+
+[Model: gemini-3.5-flash-lite | Tokens -> input: 21, output: 169]
+------------------------------------------------------------
+Prompt: What is a Large Language Model? Explain for a first-year engineering student.
+
+[Round 1 | gemini-3.5-flash-lite]
+A **Large Language Model (LLM)** is a type of artificial intelligence program designed to understand, generate, and manipulate human language. 
+
+From an engineering perspective, you can break it down into four main parts:
+
+1. **The Architecture (Transformer Neural Network):** 
+   LLMs are built on the Transformer architecture. Instead of reading text word-by-word, Transformers process entire sentences at once using a mechanism called **self-attention**. This allows the model to understand the context of a word based on all the other words around it.
+
+2. **The "Large" Scale:** 
+   "Large" refers to two things:
+   * **Parameters:** These are the internal variables (often numbering in the tens or hundreds of billions) that the model adjusts during training. Think of them as the "knobs and dials" that represent patterns in language.
+   * **Training Data:** They are trained on massive datasets—essentially a huge chunk of the internet, including books, articles, and code.
+
+3. **How It Works (Next-Token Prediction):** 
+   At its core, an LLM is a sophisticated probability engine. Given a sequence of text, its only job is to predict the most likely **next token** (a word or part of a word). By chaining these predictions together one by one, it generates coherent paragraphs, answers, or computer code.
+
+4. **The Two-Step Lifecycle:**
+   * **Pre-training:** The model reads vast amounts of text to learn grammar, facts about the world, and reasoning skills. This is computationally expensive and done by AI companies (like OpenAI or Google).
+   * **Fine-tuning:** The model is further trained on specific instructions and human feedback so it learns to be a helpful assistant rather than just a text-completer. 
+
+**In short:** An LLM is a massive statistical model trained on vast amounts of data to predict what text should come next, enabling it to converse, write code, and solve problems.
+
+[Model: gemini-3.5-flash-lite | Tokens -> input: 26, output: 417]
+------------------------------------------------------------
+Prompt: Differentiate Artificial Intelligence, Machine Learning, and Deep Learning.
+
+[Round 1 | gemini-3.5-flash-lite]
+Think of these three concepts as a set of Russian nesting dolls, where each one fits inside the previous.
+
+*   **Artificial Intelligence (AI):** The broadest category. It refers to any computer system designed to mimic human intelligence to solve problems, make decisions, or perform tasks (like playing chess or understanding speech).
+*   **Machine Learning (ML):** A subset of AI. Instead of manually coding rules for a computer to follow, you feed it massive amounts of data and let it "learn" patterns and improve on its own over time (like a streaming service recommending movies based on your watch history).
+*   **Deep Learning:** A specialized subset of Machine Learning. It uses complex, multi-layered artificial neural networks inspired by the human brain. It handles extremely large and unstructured data—like images, audio, and raw text—without human intervention (like facial recognition or self-driving cars).
+
+**In short:** AI is the overall goal of smart machines; ML is the method of training them with data; and Deep Learning is an advanced technique using neural networks to handle the most complex tasks.
+
+[Model: gemini-3.5-flash-lite | Tokens -> input: 22, output: 225]
+------------------------------------------------------------
