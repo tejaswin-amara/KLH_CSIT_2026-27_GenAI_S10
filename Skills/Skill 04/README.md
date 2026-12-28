@@ -1,53 +1,94 @@
-# Week 4 Tokenizer Lab — BPE, WordPiece, SentencePiece & Gemini API
+<div align="center">
 
-Implements and benchmarks three pretrained Hugging Face subword tokenizers (**GPT-2 BPE**, **Multilingual BERT WordPiece**, and **XLM-RoBERTa SentencePiece**) alongside the live **Gemini API** tokenizer (`gemini-4-hydrogen`) across **English**, **Telugu**, and **Hindi**.
+# 🔤 Skill 04 — Multilingual Tokenizer Benchmark
+### `25CS2207E` · Module I: Generative AI & Tokenization
 
-## Repository Structure
+![Session](https://img.shields.io/badge/Session-04-6366f1?style=for-the-badge)
+![CO](https://img.shields.io/badge/Outcome-CO1-10b981?style=for-the-badge)
+![Languages](https://img.shields.io/badge/Languages-English_·_Telugu_·_Hindi-0f766e?style=for-the-badge)
 
-```text
-week4-tokenizer-lab/
-├── week4_tokenizer_lab.ipynb        # Interactive Google Colab & local Jupyter notebook
-├── tokenizer_comparison.py          # Standalone CLI script (lab-format output + summary table)
-├── requirements.txt                 # Minimal dependencies
-├── tests/
-│   └── test_tokenizer_comparison.py # Offline unit tests for core logic & round-trip checks
-├── .gitignore
-└── README.md
-```
+<p><em>Compare BPE, WordPiece and SentencePiece tokenization across English and Indian-language inputs, with an optional live Gemini token-count probe.</em></p>
 
-## Quickstart (3 Commands)
+---
+
+[🎯 Experiment](#-experiment-overview) • [📁 Files](#-folder-contents) • [▶️ Run](#️-execution) • [📈 Results](#-benchmark-results) • [📦 Deliverables](#-deliverables)
+
+</div>
+
+## 🎯 Experiment Overview
+
+This lab compares three pretrained Hugging Face tokenizers—GPT-2 byte-level BPE, multilingual BERT WordPiece and XLM-R SentencePiece—on English, Telugu and Hindi. It also supports optional Gemini API token counting to examine provider-side request framing and tokenization differences.
+
+## 🧭 Learning Objectives
+
+- Explain how subword tokenizers map text to token IDs.
+- Compare token counts, tokens-per-word and characters-per-token.
+- Identify multilingual tokenization overhead and byte-level fallback effects.
+- Verify decoded text through normalized round-trip checks.
+- Separate content-token counts from provider request-framing overhead.
+
+## 📁 Folder Contents
+
+| File | Purpose |
+| :--- | :--- |
+| `week4-tokenizer-lab_week4_tokenizer_lab.ipynb` | Interactive notebook for the benchmark. |
+| `week4-tokenizer-lab_tokenizer_comparison.py` | Standalone comparison implementation and CLI. |
+| `week4-tokenizer-lab_tests_test_tokenizer_comparison.py` | Unit tests for comparison logic and round-trip behaviour. |
+| `week4-tokenizer-lab_requirements.txt` | Python dependencies. |
+| `week4-tokenizer-lab.zip` | Packaged lab archive. |
+| `temp` | Existing placeholder file. |
+
+## 🛠️ Technology Stack
+
+- Python 3.10+
+- Hugging Face `transformers` and pretrained tokenizers
+- GPT-2, multilingual BERT and XLM-R
+- Optional Google Gen AI SDK for live token counting
+- `unittest` for offline tests
+
+## ▶️ Execution
+
+From this folder, create and activate a virtual environment, then install the requirements:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python tokenizer_comparison.py
+python -m venv .venv
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r week4-tokenizer-lab_requirements.txt
+python week4-tokenizer-lab_tokenizer_comparison.py
 ```
 
-### Optional: Enable Live Gemini API Benchmarking
+To enable the optional Gemini measurement, set `GEMINI_API_KEY` in the environment or Colab Secrets. Without the key, the Hugging Face comparisons can run independently.
 
-Set `GEMINI_API_KEY` before running (or add it to Google Colab **Secrets** 🔑):
+Run the supplied tests with:
 
 ```bash
-export GEMINI_API_KEY="your-api-key"
-python tokenizer_comparison.py
+python -m unittest week4-tokenizer-lab_tests_test_tokenizer_comparison -v
 ```
 
-If `GEMINI_API_KEY` is omitted, the Hugging Face tokenizers run normally and Gemini API calls are skipped gracefully.
+## 📈 Benchmark Results
 
-## Verified Benchmark Results
+The existing lab README records the following sample measurements. Treat them as results from the documented test strings and model/tokenizer versions, not universal language-level ratios.
 
-| Language | Chars | Words | BPE (`gpt2`) | WordPiece (`mBERT`) | SentencePiece (`xlm-roberta-base`) | Gemini API (`gemini-4-hydrogen`, Total) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **English** | 46 | 6 | 8 *(8 content)* | 10 *(8 content)* | 10 *(8 content)* | 41 *(incl. API framing)* |
-| **Telugu** | 40 | 4 | 112 *(112 content)* | 18 *(16 content)* | 14 *(12 content)* | 47 *(+6 vs. English)* |
-| **Hindi** | 41 | 7 | 68 *(68 content)* | 17 *(15 content)* | 14 *(12 content)* | 46 *(+5 vs. English)* |
+| Language | GPT-2 BPE | mBERT WordPiece | XLM-R SentencePiece |
+| :--- | :---: | :---: | :---: |
+| English | 8 | 10 | 10 |
+| Telugu | 112 | 18 | 14 |
+| Hindi | 68 | 17 | 14 |
 
-- **GPT-2 byte-level inflation:** 14× more tokens on Telugu (112) and 8.5× more on Hindi (68) than English (8) due to UTF-8 byte fallback.
-- **Multilingual efficiency:** XLM-R uses 89.3% fewer content tokens than GPT-2 on Telugu (12 vs. 112) and 82.4% fewer on Hindi (12 vs. 68).
-- **Gemini API framing probe:** Both the script and notebook measure an empty-input baseline via `count_tokens(contents="")` to separate fixed request framing overhead from net content tokens.
+The lab notes that GPT-2 byte-level tokenization inflates token counts on the tested Telugu and Hindi strings, while XLM-R is more compact for those examples. Re-run the benchmark when changing input text or tokenizer versions.
 
-## Run Tests
+## 📦 Deliverables
 
-```bash
-python -m unittest discover -s tests -v
-```
+- [x] Standalone tokenizer comparison script.
+- [x] Interactive notebook and dependency list.
+- [x] Unit-test file and packaged archive.
+- [x] Sample multilingual comparison table documented above.
+- [ ] Attach a fresh test-run log when reproducing the benchmark in a new environment.
+
+## 🎓 Course Alignment
+
+**CO1 · BTL 3 (Apply)** — Compare BPE, WordPiece and SentencePiece on English, Telugu and Hindi. Course reference: [main syllabus](../../README.md#-40-hands-on-skilling-labs), Lab 04.
